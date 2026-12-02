@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexander Land Maintenance | Petal, MS</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}img,svg{max-width:100%}
+.pv{background:#111;color:#f3f3f3;font:600 12.5px/1.3 system-ui,sans-serif;text-align:center;padding:8px 12px;letter-spacing:.2px;position:relative;z-index:60}
+.pv b{color:#ffd35c}.pv a.pay{display:inline-block;margin-left:8px;background:#ffd35c;color:#111;padding:4px 12px;border-radius:99px;text-decoration:none;font-weight:800}
+.paystrip{background:#111;color:#f1f1f1;font:500 16px/1.5 system-ui,sans-serif;text-align:center;padding:34px 20px}.paystrip b{font-size:22px;display:block;margin-bottom:6px}.paystrip a{display:inline-block;margin:14px 0 6px;background:#ffd35c;color:#111;padding:14px 28px;border-radius:99px;font-weight:800;text-decoration:none;font-size:18px}.paystrip small{display:block;opacity:.75}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.stk{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:none}
+.stk a{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--stk-bg,#111);color:var(--stk-fg,#fff);padding:16px;border-radius:var(--stk-r,999px);font:800 17px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:stkp 2.6s infinite}
+@keyframes stkp{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media(max-width:760px){.stk{display:block}body{padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+:root{--earth:#3b2a1a;--olive:#5d6b2a;--wheat:#e8d9b0;--rust:#c25b21;--sand:#f5ecd4;--stk-bg:#c25b21}
+body{font-family:'Roboto Slab',Georgia,serif;background:var(--sand);color:var(--earth);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;font-weight:800;margin:0;line-height:.95;letter-spacing:1px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{background:var(--earth);color:var(--wheat);position:relative;overflow:hidden;padding:60px 0 120px}
+.topo{position:absolute;inset:0;opacity:.22}.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center}
+.est{display:inline-block;border:2px solid var(--rust);color:#ffb27f;padding:5px 14px;font:600 16px 'Barlow Condensed';letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(44px,7.4vw,96px);margin:18px 0}h1 span{color:var(--rust)}
+.hero p{font-size:19px;max-width:520px}
+.btn{display:inline-block;padding:15px 28px;font:800 20px 'Barlow Condensed';letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px}.b1{background:var(--rust);color:#fff}.b2{border:2px solid var(--wheat);color:var(--wheat);margin-left:8px}
+.tractor{width:100%;max-width:340px;margin:auto}.tractor .w{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.tractor .body{animation:rumble .25s linear infinite alternate}@keyframes rumble{to{transform:translateY(1.5px)}}
+.rolling{position:absolute;bottom:-1px;left:0;width:100%;height:80px}
+section{padding:70px 0}h2{font-size:clamp(40px,6vw,70px);color:var(--olive);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+.tile{background:#fff;border:2px solid var(--earth);padding:26px;position:relative;transition:.3s;box-shadow:6px 6px 0 var(--olive)}.tile:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--rust)}
+.tile h3{font-size:30px;color:var(--earth)}.tile p{margin:8px 0 0}.tile .i{font-size:34px}
+.band{background:var(--olive);color:#fff}.band h2{color:#fff}
+.q{background:var(--sand);color:var(--earth);padding:36px;border-left:10px solid var(--rust);font-size:22px;position:relative}.q small{display:block;margin-top:12px;font:600 15px 'Barlow Condensed';letter-spacing:2px;text-transform:uppercase;color:#7a5e3d}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.fav{display:inline-flex;align-items:center;gap:10px;background:var(--wheat);color:var(--earth);padding:10px 18px;font:800 20px 'Barlow Condensed';text-transform:uppercase;letter-spacing:2px;border:2px dashed var(--earth);border-radius:60px}
+.map{background:#fff;border:2px solid var(--earth);padding:24px}.map h3{font-size:30px;margin-bottom:12px}.map span{display:inline-block;background:var(--wheat);padding:4px 12px;margin:4px 4px 0 0;font-weight:700;font-size:14px;border-radius:30px}
+.big{font:800 clamp(44px,7vw,84px) 'Barlow Condensed';line-height:1}.big a{color:var(--wheat);text-decoration:none}
+footer{background:#241a10;color:#a8946f;text-align:center;font-size:13px;padding:26px}
+@media(max-width:800px){.hero .wrap,.two{grid-template-columns:1fr}.tractor{max-width:280px}.b2{margin:10px 0 0}}
+</style></head><body><div class="pv"><b>FREE PREVIEW</b> &middot; built for Alexander Land Maintenance &middot; not live yet <a class="pay" href="[PAYMENT LINK]">Make it mine &mdash; $249</a></div>
+<header class="hero"><svg class="topo" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#e8d9b0" stroke-width="1.5"><g><ellipse cx="560" cy="200" rx="60" ry="36"/><ellipse cx="560" cy="200" rx="120" ry="72"/><ellipse cx="560" cy="200" rx="190" ry="112"/><ellipse cx="560" cy="200" rx="270" ry="160"/><ellipse cx="560" cy="200" rx="360" ry="210"/><ellipse cx="150" cy="420" rx="80" ry="40"/><ellipse cx="150" cy="420" rx="150" ry="76"/><ellipse cx="150" cy="420" rx="230" ry="116"/></g></svg>
+<div class="wrap"><div><span class="est">Petal, Mississippi · LLC</span><h1>Alexander <span>Land</span><br>Maintenance</h1><p>Tractor work, flower beds, pressure washing and more. Owner John Alexander takes care of all your outdoor property needs.</p><p style="margin-top:26px"><a class="btn b1" href="tel:+16016065857">Call John · (601) 606-5857</a><a class="btn b2" href="mailto:Alexanderlandmaintenance@gmail.com">Email</a></p></div>
+<svg class="tractor" viewBox="0 0 400 300"><g class="body"><rect x="150" y="90" width="110" height="80" rx="10" fill="#c25b21"/><rect x="30" y="140" width="190" height="62" rx="12" fill="#c25b21"/><rect x="168" y="62" width="76" height="70" rx="8" fill="none" stroke="#e8d9b0" stroke-width="6"/><rect x="176" y="70" width="60" height="56" fill="#e8d9b0" opacity=".25"/><rect x="40" y="120" width="12" height="30" fill="#e8d9b0"/></g>
+<g class="w"><circle cx="250" cy="210" r="62" fill="#1e1710"/><circle cx="250" cy="210" r="30" fill="#e8d9b0"/><path d="M250 150v120M190 210h120M208 168l84 84M292 168l-84 84" stroke="#1e1710" stroke-width="5"/></g><g class="w"><circle cx="85" cy="230" r="38" fill="#1e1710"/><circle cx="85" cy="230" r="17" fill="#e8d9b0"/><path d="M85 192v76M47 230h76" stroke="#1e1710" stroke-width="4"/></g>
+<rect x="10" y="232" width="380" height="8" rx="4" fill="#5d6b2a" opacity=".7"/></svg></div>
+<svg class="rolling" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 50C300 0 500 80 800 40s480-20 640 10v30H0z" fill="#f5ecd4"/></svg></header>
+
+<section><div class="wrap"><h2 class="rv">Work that gets <br>the land in shape</h2><div class="tiles">
+<div class="tile rv"><div class="i">🚜</div><h3>Tractor work</h3><p>Tractor work for the big jobs around your property.</p></div><div class="tile rv d1"><div class="i">🌷</div><h3>Flower beds</h3><p>Flower bed installation and maintenance.</p></div><div class="tile rv d2"><div class="i">🌿</div><h3>Lawn service</h3><p>Keeping Petal and Hattiesburg yards trimmed and tidy.</p></div><div class="tile rv"><div class="i">💦</div><h3>Pressure washing</h3><p>Driveways, walks and more washed clean.</p></div><div class="tile rv d1"><div class="i">🏡</div><h3>Property upkeep</h3><p>Ongoing care for the whole property.</p></div><div class="tile rv d2"><div class="i">📞</div><h3>Free estimates</h3><p>Call John to schedule one.</p></div></div></div></section>
+
+<section class="band"><div class="wrap two"><div class="rv"><h2>What neighbors say</h2><div class="q">“John Micheal Alexander does great work and very affordable.”<small>Nextdoor neighbor · Hattiesburg, MS · Jun 2024</small></div></div><div class="rv d1"><p><span class="fav">★ Neighborhood Favorite 2024</span></p><p style="font-size:19px">Another neighbor put it simply: “You can call &amp; schedule a free estimate for all of your outdoor property needs.”</p><p style="font-size:14px;opacity:.85">Nextdoor neighbor · Petal, MS · Nov 2022</p></div></div></section>
+
+<section><div class="wrap two"><div class="rv"><h2>Call John.<br>Schedule a free estimate.</h2><p class="big"><a href="tel:+16016065857" style="color:var(--rust)">(601) 606-5857</a></p><p style="font-size:18px">✉ <a href="mailto:Alexanderlandmaintenance@gmail.com" style="color:var(--earth)">Alexanderlandmaintenance@gmail.com</a><br>Find the full list of services on the Alexander Land Maintenance Facebook page.</p></div>
+<div class="map rv d1"><h3>Service area</h3><span>Petal</span><span>Hattiesburg</span><span>Hattiesburg area</span></div></div></section>
+<div class="paystrip"><b>Like what you see? Make it mine.</b>One-time $249. The site is set up on your own account, so you own it, with no monthly fees. Your domain is about $12/yr, paid to the registrar. Edits later are optional at $25 each.<br><a href="[PAYMENT LINK]">Make it mine &mdash; $249</a><small>Free preview. Nothing to pay unless you want it. Questions? Just reply to my email.</small></div><footer>© Alexander Land Maintenance, LLC · Free preview site designed by Finn Racki</footer>
+<div class="stk"><a href="tel:+16016065857"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Call (601) 606-5857</a></div><script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>{if(location.hash=='#shot')el.classList.add('in');else io.observe(el)});</script></body></html>
