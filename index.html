@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f172a;--mut:#475569;--bg:#fffaf3;--card:#fff;--line:#e8dfd0;--a:#ff5a36;--a2:#ffb703;--dk:#0f172a}
+:root{--ink:#0f172a;--mut:#475569;--bg:#fffaf3;--card:#fff;--line:#e8dfd0;--a:#c2410c;--a2:#ffb703;--dk:#0f172a}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -26,8 +26,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,250,243,.9);backdrop
 .nav nav{display:flex;gap:22px;align-items:center}
 .nav nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--mut)}
 .nav nav a:hover{color:var(--ink)}
-.btn{display:inline-block;background:var(--a);color:#fff!important;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(255,90,54,.7);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(255,90,54,.8)}
+.btn{display:inline-block;background:var(--a);color:#fff!important;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(194,65,12,.7);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(194,65,12,.8)}
 .btn.sm{padding:9px 18px;font-size:.9rem}
 .btn.ghost{background:transparent;color:var(--ink)!important;box-shadow:none;border:2px solid var(--ink)}
 .hero{padding:84px 0 70px;background:radial-gradient(900px 400px at 85% -10%,rgba(255,183,3,.28),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(255,90,54,.14),transparent 60%)}
@@ -81,17 +81,24 @@ h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;margin-bottom:12px}
 footer{padding:34px 0 46px;color:var(--mut);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:760px){.nav nav a.t{display:none}.about{grid-template-columns:1fr}section{padding:56px 0}.hero{padding:56px 0 50px}}
+.skip{position:absolute;left:8px;top:-80px;background:#fff;color:#111;padding:10px 16px;border-radius:6px;font-weight:700;z-index:100;text-decoration:none}.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible{outline:3px solid #0b57d0;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.tagpill{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#334155;background:#eef2f7;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.fnote{margin-top:6px;font-size:.88rem;color:var(--mut)}footer .wrap{align-items:flex-start}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to main content</a>
 <header><div class="wrap nav"><a class="logo" href="#top">Rack City <b>Websites</b></a>
-<nav><a class="t" href="#how">How it works</a><a class="t" href="#samples">Samples</a><a class="t" href="#pricing">Pricing</a><a class="t" href="#about">About</a><a class="btn sm" href="mailto:rackcitywebsites@gmail.com?subject=I%27d%20like%20a%20free%20website%20preview&body=Hi%20Finn%2C%0A%0AMy%20business%20is%20called%3A%0AWhere%20we%20are%3A%0AWhat%20we%20do%3A%0A">Get my free preview</a></nav></div></header>
+<nav aria-label="Main"><a class="t" href="#how">How it works</a><a class="t" href="#samples">Samples</a><a class="t" href="#pricing">Pricing</a><a class="t" href="#about">About</a><a class="btn sm" href="mailto:rackcitywebsites@gmail.com?subject=I%27d%20like%20a%20free%20website%20preview&body=Hi%20Finn%2C%0A%0AMy%20business%20is%20called%3A%0AWhere%20we%20are%3A%0AWhat%20we%20do%3A%0A">Get my free preview</a></nav></div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
 <span class="eyebrow">Websites for small businesses</span>
 <h1>Your business deserves a website. <em>We'll build it free,</em> and you only pay if you love it.</h1>
 <p class="lead">Tell us about your business and we'll build a real, good-looking one-page website for you first. You look at it. If you love it, you keep it for one flat price. If not, no hard feelings.</p>
-<div class="ctas"><a class="btn" href="mailto:rackcitywebsites@gmail.com?subject=I%27d%20like%20a%20free%20website%20preview&body=Hi%20Finn%2C%0A%0AMy%20business%20is%20called%3A%0AWhere%20we%20are%3A%0AWhat%20we%20do%3A%0A">Get my free preview</a><a class="btn ghost" href="#samples">See what we build</a></div>
+<div class="ctas"><a class="btn" href="mailto:rackcitywebsites@gmail.com?subject=I%27d%20like%20a%20free%20website%20preview&body=Hi%20Finn%2C%0A%0AMy%20business%20is%20called%3A%0AWhere%20we%20are%3A%0AWhat%20we%20do%3A%0A">Get my free preview</a><a class="btn ghost" href="#samples">See sample designs</a></div>
 <p class="fine">One-time price. You own the site. No monthly fees.</p>
 </div></div>
 
@@ -105,35 +112,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></div></section>
 
 <section id="samples"><div class="wrap">
-<h2>Sample previews</h2><p class="sub">Every site is built to fit the business: its own look, its own colors, easy to read on a phone, with a button to call or email. Tap one to open the live preview.</p>
+<h2>Sample designs</h2><p class="sub">Every site is built to fit the business: its own look, its own colors, easy to read on a phone, with a button to call or email. These are unofficial sample designs we made for real local businesses from their public information. They are not our clients, have not endorsed us, and the designs are not their official websites. If you would like one removed, email <a href="mailto:rackcitywebsites@gmail.com">rackcitywebsites@gmail.com</a> and we will take it down.</p>
 <div class="gallery">
 <a class="card" href="aces-handyman/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/aces-handyman.jpg" alt="Preview website for Ace&#x27;s Handyman Services" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Ace&#x27;s Handyman Services</strong><span>Handyman · Hattiesburg, MS</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/aces-handyman.jpg" alt="Screenshot of an unofficial sample website design for Ace&#x27;s Handyman Services" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Ace&#x27;s Handyman Services</strong><span>Handyman · Hattiesburg, MS</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="alexander-land-maintenance/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/alexander-land-maintenance.jpg" alt="Preview website for Alexander Land Maintenance" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Alexander Land Maintenance</strong><span>Land care · Petal, MS</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/alexander-land-maintenance.jpg" alt="Screenshot of an unofficial sample website design for Alexander Land Maintenance" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Alexander Land Maintenance</strong><span>Land care · Petal, MS</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="britt-and-clean/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/britt-and-clean.jpg" alt="Preview website for Britt &amp; Clean" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Britt &amp; Clean</strong><span>House cleaning · Hattiesburg, MS</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/britt-and-clean.jpg" alt="Screenshot of an unofficial sample website design for Britt &amp; Clean" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Britt &amp; Clean</strong><span>House cleaning · Hattiesburg, MS</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="caldana-painting/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/caldana-painting.jpg" alt="Preview website for Caldana Painting &amp; Plastering" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Caldana Painting &amp; Plastering</strong><span>Painting · Greymouth, NZ</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/caldana-painting.jpg" alt="Screenshot of an unofficial sample website design for Caldana Painting &amp; Plastering" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Caldana Painting &amp; Plastering</strong><span>Painting · Greymouth, NZ</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="country-kutz/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/country-kutz.jpg" alt="Preview website for Country Kutz Salon &amp; Barber Shop" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Country Kutz Salon &amp; Barber Shop</strong><span>Salon & barber · Petal, MS</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/country-kutz.jpg" alt="Screenshot of an unofficial sample website design for Country Kutz Salon &amp; Barber Shop" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Country Kutz Salon &amp; Barber Shop</strong><span>Salon & barber · Petal, MS</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="k9-grooming-mobile/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/k9-grooming-mobile.jpg" alt="Preview website for K9 Grooming Mobile" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>K9 Grooming Mobile</strong><span>Dog grooming · Geelong, AU</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/k9-grooming-mobile.jpg" alt="Screenshot of an unofficial sample website design for K9 Grooming Mobile" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>K9 Grooming Mobile</strong><span>Dog grooming · Geelong, AU</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="seths-suds/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/seths-suds.jpg" alt="Preview website for Seth&#x27;s Suds &amp; Outdoor Maintenance" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Seth&#x27;s Suds &amp; Outdoor Maintenance</strong><span>Pressure washing · Hattiesburg, MS</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/seths-suds.jpg" alt="Screenshot of an unofficial sample website design for Seth&#x27;s Suds &amp; Outdoor Maintenance" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Seth&#x27;s Suds &amp; Outdoor Maintenance</strong><span>Pressure washing · Hattiesburg, MS</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="spark-automotive/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/spark-automotive.jpg" alt="Preview website for Spark Automotive" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Spark Automotive</strong><span>Auto repair · Mount Gambier, AU</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/spark-automotive.jpg" alt="Screenshot of an unofficial sample website design for Spark Automotive" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Spark Automotive</strong><span>Auto repair · Mount Gambier, AU</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 <a class="card" href="stirewalt-automotive/" target="_blank" rel="noopener">
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/stirewalt-automotive.jpg" alt="Preview website for Stirewalt Automotive" loading="lazy" width="900" height="580"></div>
-<div class="meta"><strong>Stirewalt Automotive</strong><span>Auto repair · Hattiesburg, MS</span><em>View live preview &rarr;</em></div></a>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/samples/stirewalt-automotive.jpg" alt="Screenshot of an unofficial sample website design for Stirewalt Automotive" loading="lazy" width="900" height="580"></div>
+<div class="meta"><span class="tagpill">Unofficial sample design</span><strong>Stirewalt Automotive</strong><span>Auto repair · Hattiesburg, MS</span><em>View sample design &rarr;<span class="sr"> (opens in a new tab)</span></em></div></a>
 </div>
 </div></section>
 
@@ -163,5 +170,5 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="mail">Or write to <a href="mailto:rackcitywebsites@gmail.com">rackcitywebsites@gmail.com</a></div>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span>&copy; 2026 Rack City Websites &middot; Tampa, FL</span><a href="mailto:rackcitywebsites@gmail.com">rackcitywebsites@gmail.com</a></div></footer>
+<footer><div class="wrap"><span>&copy; 2026 Rack City Websites &middot; Tampa, FL</span><a href="mailto:rackcitywebsites@gmail.com">rackcitywebsites@gmail.com</a></div><div class="wrap"><p class="fnote">Sample designs show businesses we are not affiliated with. Business names belong to their owners.</p></div><div class="wrap"><p class="fnote">Privacy: this site has no forms, cookies, analytics or trackers. Fonts load from Google Fonts, which can see your IP address. If you email us, we use your message only to reply.</p></div></footer>
 </body></html>
