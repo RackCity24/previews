@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Front Desk Demo: Tampa Bay AC Company (sample)</title>
+<style>
+  :root{--ink:#14213d;--muted:#5b6475;--bg:#f4f6fb;--card:#fff;--accent:#0b6efd;--green:#1f9d55;--amber:#b7791f;--line:#e3e7ef}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:22px 28px}
+  header h1{margin:0 0 6px;font-size:24px}
+  header p{margin:0;color:#c9d2e6;font-size:15px}
+  .badge{display:inline-block;background:#ffd166;color:#3a2a00;font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  main{max-width:1180px;margin:0 auto;padding:22px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;font-size:15px;cursor:pointer}
+  .tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .grid{display:grid;grid-template-columns:340px 1fr 320px;gap:16px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h2{font-size:16px;margin:0 0 10px}
+  .step{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);opacity:.35;transition:opacity .3s}
+  .step:last-child{border-bottom:none}
+  .step.on{opacity:1}
+  .num{flex:0 0 26px;height:26px;border-radius:50%;background:#e8eefc;color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .step.on .num{background:var(--accent);color:#fff}
+  .step b{display:block;font-size:14px}
+  .step span{font-size:13px;color:var(--muted)}
+  .phone{width:300px;max-width:100%;margin:0 auto;background:#0f172a;border-radius:34px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .screen{background:#f8fafc;border-radius:24px;height:560px;display:flex;flex-direction:column;overflow:hidden}
+  .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 12px 10px;text-align:center;font-size:14px}
+  .top small{display:block;color:var(--muted);font-size:11px}
+  .chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .sys{align-self:center;font-size:11px;color:var(--muted);background:#e9edf5;padding:3px 8px;border-radius:8px;text-align:center}
+  .msg{max-width:82%;padding:8px 11px;border-radius:16px;font-size:13.5px;line-height:1.35;animation:pop .25s ease}
+  .in{align-self:flex-start;background:#e5e7eb;border-bottom-left-radius:4px}
+  .out{align-self:flex-end;background:#0b6efd;color:#fff;border-bottom-right-radius:4px}
+  .owner{align-self:flex-end;background:#e8f7ee;border:1px solid #bfe6cd;font-size:12.5px;max-width:90%}
+  .owner b{color:var(--green)}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+  .controls{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .controls button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+  .controls button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .kv{font-size:13.5px;margin:6px 0}
+  .kv b{display:inline-block;min-width:92px;color:var(--muted);font-weight:600}
+  .pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#fff4db;color:var(--amber);font-weight:700}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.4}
+  footer{max-width:1180px;margin:0 auto;padding:8px 22px 28px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Front Desk: how it works for an AC company <span class="badge">DEMO · SAMPLE DATA</span></h1>
+  <p>"Sunshine State Air" is a made-up Tampa Bay AC company. Every name, number and message below is fictional. This page shows the conversation flow; it does not send real texts.</p>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid">
+    <section class="card">
+      <h2>What happens, step by step</h2>
+      <div id="steps"></div>
+    </section>
+    <section>
+      <div class="phone"><div class="screen">
+        <div class="top" id="phoneTop">Sunshine State Air<small>text messages</small></div>
+        <div class="chat" id="chat"></div>
+      </div></div>
+      <div class="controls">
+        <button id="restart">↺ Restart</button>
+        <button id="play" class="primary">❚❚ Pause</button>
+        <button id="next">Next ›</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>What the owner gets</h2>
+      <div id="owner"></div>
+      <p class="note">The AI only collects details and offers time windows the owner has approved. It never quotes prices or promises arrival times unless the owner sets that up. Anything urgent or unusual is handed to a person.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  Demo built for Finn's AI front-desk offer. Illustrative only: timing, wording and results will differ for each business. No claims about results are made here.
+</footer>
+<script>
+const S = {
+  missed: {
+    label: "1 · Missed call → text-back",
+    top: "Sunshine State Air",
+    steps: [
+      ["Customer calls, nobody picks up", "Tech is on a roof, office is closed, or the line is busy."],
+      ["Missed call is detected", "The call forwards on no-answer to the front-desk number, which sees it went unanswered."],
+      ["Automatic text within about a minute", "A friendly text goes to the caller from the business."],
+      ["Customer replies with the problem", "The assistant asks short questions: what's wrong, address, urgency."],
+      ["Owner gets a summary", "Name, number, issue and preferred time land with the owner or office."],
+      ["Owner confirms the booking", "A person confirms; the customer gets a confirmation text."]
+    ],
+    chat: [
+      {sys:"📞 Incoming call from (813) 555-0142 · 7:42 PM"},
+      {sys:"Call not answered after 25 seconds"},
+      {from:"out", text:"Hi, this is Sunshine State Air. Sorry we missed your call! How can we help? Reply here and we'll get back to you. Reply STOP to opt out.", step:2},
+      {from:"in", text:"My AC stopped blowing cold and it's 86 inside. Can someone come tonight?", step:3},
+      {from:"out", text:"Sorry to hear that! Is the outdoor unit running at all, or is it completely off?", step:3},
+      {from:"in", text:"Outdoor unit is humming but not spinning."},
+      {from:"out", text:"Thanks. What's the service address, and is this for a home or a business?", step:3},
+      {from:"in", text:"412 Example Ave, Brandon. It's our house."},
+      {owner:"🔔 New lead from missed call<br><b>(813) 555-0142</b> · 412 Example Ave, Brandon<br>No cooling · outdoor unit humming, fan not spinning · wants tonight if possible", step:4},
+      {from:"out", text:"Got it. I've passed this to our team as urgent. Our next available evening window is 8–10 PM tonight, or first thing tomorrow 8–10 AM. Which works better?", step:5},
+      {from:"in", text:"8-10 tonight please"},
+      {from:"out", text:"Thanks! A team member will confirm the 8–10 PM window with you shortly.", step:5},
+      {owner:"✅ Owner confirms: “Booked for 8:30 PM tonight.”", step:5},
+      {from:"out", text:"You're confirmed for tonight between 8 and 10 PM. We'll text when the tech is on the way.", step:5}
+    ],
+    owner: [["Trigger","Missed inbound call"],["Response","Automatic text to caller"],["Captured","Phone, address, problem, urgency, preferred window"],["Hand-off","Owner/office confirms booking"]]
+  },
+  web: {
+    label: "2 · Website / form lead → fast follow-up",
+    top: "Sunshine State Air",
+    steps: [
+      ["Lead submits the website form", "Often at night or while comparing a few companies."],
+      ["Instant text + email reply", "The lead hears back right away instead of the next morning."],
+      ["Short qualifying questions", "Repair vs. replacement, urgency, address."],
+      ["Estimate visit offered", "Only time windows the owner has approved."],
+      ["Owner gets the lead summary", "Ready to call or confirm."]
+    ],
+    chat: [
+      {sys:"📝 Website form submitted · 9:18 PM\n“Looking for a quote to replace our 16-year-old AC”"},
+      {from:"out", text:"Hi Dana, thanks for reaching out to Sunshine State Air about replacing your AC! Is now an okay time for a couple of quick questions? Reply STOP to opt out.", step:1},
+      {from:"in", text:"Sure", step:2},
+      {from:"out", text:"Great. Is the current system still running, and roughly how old is it?", step:2},
+      {from:"in", text:"It runs but struggles. It's from 2010."},
+      {from:"out", text:"Thanks! We can set up a free estimate visit. Would Thursday 10 AM–12 PM or Friday 2–4 PM work?", step:3},
+      {from:"in", text:"Thursday morning"},
+      {owner:"🔔 New estimate request<br><b>Dana (sample)</b> · replacement quote · system from 2010, struggling<br>Prefers Thu 10 AM–12 PM", step:4},
+      {from:"out", text:"Perfect, I've asked our team to confirm Thursday 10 AM–12 PM. You'll get a confirmation shortly.", step:4}
+    ],
+    owner: [["Trigger","Website form / chat lead"],["Response","Instant reply by text/email"],["Captured","Job type, system age, preferred window"],["Hand-off","Owner confirms estimate visit"]]
+  },
+  dead: {
+    label: "3 · Old quotes → reactivation",
+    top: "Sunshine State Air",
+    steps: [
+      ["Owner picks past customers", "For example, quotes from the last 6–12 months that never booked, or maintenance customers due for a tune-up."],
+      ["Owner approves the message", "Nothing goes out without the owner's OK, and only to people who agreed to be contacted."],
+      ["Friendly check-in text", "Sent in small batches during business hours."],
+      ["Interested replies get booked", "The assistant offers approved time windows."],
+      ["Not interested / STOP", "Opt-outs are honored and removed."]
+    ],
+    chat: [
+      {sys:"📋 Owner approved a check-in to 40 past estimate customers"},
+      {from:"out", text:"Hi Chris, it's Sunshine State Air. We gave you an estimate on a new AC system back in the spring. Are you still thinking about it? Happy to answer questions. Reply STOP to opt out.", step:2},
+      {from:"in", text:"Actually yes, it died last week. Is the quote still good?", step:3},
+      {from:"out", text:"Sorry it gave out! I'll have our team check your quote and get back to you. Would a visit tomorrow 1–3 PM or Thursday 9–11 AM work?", step:3},
+      {from:"in", text:"Tomorrow afternoon"},
+      {owner:"🔔 Reactivated lead<br><b>Chris (sample)</b> · past replacement estimate · system failed last week<br>Wants tomorrow 1–3 PM", step:4},
+      {sys:"Other replies: “No thanks” → marked closed · “STOP” → opted out, never texted again", step:4}
+    ],
+    owner: [["Trigger","Owner-approved list of past leads/customers"],["Response","Personal check-in text"],["Captured","Interest, timing"],["Hand-off","Owner updates quote and confirms"]]
+  },
+  review: {
+    label: "4 · After the job → review request",
+    top: "Sunshine State Air",
+    steps: [
+      ["Job marked complete", "Owner or office marks the job done."],
+      ["Thank-you text next day", "Asks how it went."],
+      ["Happy customer → review link", "Sent to the business's Google review page."],
+      ["Unhappy customer → owner alerted", "So a person can follow up directly."]
+    ],
+    chat: [
+      {sys:"🔧 Job completed · repair at 412 Example Ave"},
+      {from:"out", text:"Hi, thanks for choosing Sunshine State Air! How did everything go with your repair yesterday?", step:1},
+      {from:"in", text:"Great, tech was on time and fixed it fast", step:2},
+      {from:"out", text:"So glad to hear it! If you have a minute, a Google review really helps a small local business: [review link]", step:2},
+      {sys:"— another customer —"},
+      {from:"in", text:"The tech left a mess in the garage"},
+      {owner:"⚠️ Unhappy customer flagged for owner follow-up<br><b>(813) 555-0199</b> · “tech left a mess in the garage”", step:3},
+      {from:"out", text:"I'm sorry about that. I've let the owner know and they'll reach out to you personally.", step:3}
+    ],
+    owner: [["Trigger","Completed job"],["Response","Thank-you + review request"],["Captured","Satisfaction feedback"],["Hand-off","Complaints go to a person"]]
+  }
+};
+let cur = "missed", idx = 0, timer = null, playing = true;
+const tabs = document.getElementById("tabs");
+Object.keys(S).forEach(k => { const b = document.createElement("button"); b.textContent = S[k].label; b.dataset.k = k; b.onclick = () => { cur = k; start(); }; tabs.appendChild(b); });
+function renderTabs(){ [...tabs.children].forEach(b => b.classList.toggle("active", b.dataset.k === cur)); }
+function renderSteps(upto){
+  const el = document.getElementById("steps"); el.innerHTML = "";
+  S[cur].steps.forEach((s,i) => { const d = document.createElement("div"); d.className = "step" + (i <= upto ? " on" : ""); d.innerHTML = '<div class="num">'+(i+1)+'</div><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'; el.appendChild(d); });
+}
+function renderOwner(){
+  const o = document.getElementById("owner"); o.innerHTML = "";
+  S[cur].owner.forEach(([k,v]) => { const d = document.createElement("div"); d.className = "kv"; d.innerHTML = "<b>"+k+"</b> "+v; o.appendChild(d); });
+}
+function draw(){
+  const chat = document.getElementById("chat"); chat.innerHTML = "";
+  let step = -1;
+  S[cur].chat.slice(0, idx).forEach(m => {
+    if (m.step !== undefined) step = Math.max(step, m.step);
+    const d = document.createElement("div");
+    if (m.sys) { d.className = "sys"; d.innerText = m.sys; }
+    else if (m.owner) { d.className = "msg owner"; d.innerHTML = m.owner; }
+    else { d.className = "msg " + m.from; d.innerText = m.text; }
+    chat.appendChild(d);
+  });
+  if (idx > 0 && step < 0) step = 0;
+  renderSteps(step);
+  chat.scrollTop = chat.scrollHeight;
+  document.getElementById("phoneTop").innerHTML = S[cur].top + "<small>text messages · sample</small>";
+}
+function tick(){ if (idx < S[cur].chat.length) { idx++; draw(); } else { playing = false; updatePlay(); } }
+function updatePlay(){ document.getElementById("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; }
+function start(){ idx = 0; playing = true; renderTabs(); renderOwner(); draw(); updatePlay(); clearInterval(timer); timer = setInterval(() => { if (playing) tick(); }, 1600); setTimeout(() => { if (playing) tick(); }, 500); }
+document.getElementById("play").onclick = () => { if (!playing && idx >= S[cur].chat.length) { start(); return; } playing = !playing; updatePlay(); };
+document.getElementById("next").onclick = () => { playing = false; updatePlay(); tick(); };
+document.getElementById("restart").onclick = start;
+const q = new URLSearchParams(location.search);
+if (q.get("s") && S[q.get("s")]) cur = q.get("s");
+start();
+if (q.get("all") === "1") { clearInterval(timer); playing = false; idx = S[cur].chat.length; draw(); updatePlay(); }
+</script>
+</body>
+</html>
